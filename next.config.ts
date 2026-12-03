@@ -33,12 +33,16 @@ const HQ = "https://abanalytics-ten.vercel.app";
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    return [
-      { source: "/team", destination: `${TEAM_DASHBOARD}/team` },
-      { source: "/team/:path*", destination: `${TEAM_DASHBOARD}/team/:path*` },
-      { source: "/hq", destination: `${HQ}/hq` },
-      { source: "/hq/:path*", destination: `${HQ}/hq/:path*` },
-    ];
+    // beforeFiles: these must proxy before Vercel turns RSC prefetches into
+    // `.segments/*.segment.rsc` paths, which only exist in this project.
+    return {
+      beforeFiles: [
+        { source: "/team", destination: `${TEAM_DASHBOARD}/team` },
+        { source: "/team/:path*", destination: `${TEAM_DASHBOARD}/team/:path*` },
+        { source: "/hq", destination: `${HQ}/hq` },
+        { source: "/hq/:path*", destination: `${HQ}/hq/:path*` },
+      ],
+    };
   },
   async headers() {
     return [
