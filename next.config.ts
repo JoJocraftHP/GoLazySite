@@ -31,6 +31,9 @@ const TEAM_DASHBOARD = "https://golazy-dashboard.jojocrafthdyt.workers.dev";
 // GoLazyHQ is its own Vercel project, served under /hq; it sends its own security headers too.
 const HQ = "https://abanalytics-ten.vercel.app";
 
+// Deep Fishing values is a Cloudflare Worker served under /values; it keeps this site's security headers.
+const VALUES = "https://golazy-values.jojocrafthdyt.workers.dev";
+
 const nextConfig: NextConfig = {
   async rewrites() {
     // beforeFiles: these must proxy before Vercel turns RSC prefetches into
@@ -41,6 +44,8 @@ const nextConfig: NextConfig = {
         { source: "/team/:path*", destination: `${TEAM_DASHBOARD}/team/:path*` },
         { source: "/hq", destination: `${HQ}/hq` },
         { source: "/hq/:path*", destination: `${HQ}/hq/:path*` },
+        { source: "/values", destination: `${VALUES}/values` },
+        { source: "/values/:path*", destination: `${VALUES}/values/:path*` },
       ],
     };
   },
