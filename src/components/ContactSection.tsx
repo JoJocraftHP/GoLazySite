@@ -18,28 +18,6 @@ export default function ContactSection() {
             </p>
           </header>
 
-          {/* Discord Widget */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginBottom: "2rem",
-            }}
-          >
-            <a
-              href="https://discord.gg/UnhZDUH93X"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="discord-widget"
-            >
-              <span className="discord-widget__dot" aria-hidden="true" />
-              <span>
-                <span style={{ fontWeight: 700, color: "white" }}>1,500</span>{" "}
-                online · 10K members
-              </span>
-            </a>
-          </div>
-
           <div className="contact-buttons">
             <MagneticButton
               className="btn btn--primary btn--lg"

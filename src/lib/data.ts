@@ -53,7 +53,7 @@ export const GAMES: Game[] = [
     universeId: "8357236286",
     url: "https://www.roblox.com/games/117579798602171/UPD5-Crush-for-Brainrots",
     fallbackImage: "/assets/GameIcons/CrushTN1.png",
-    alt: "Crush for Brainrots - Top-rated Roblox game with 98.5% rating",
+    alt: "Crush for Brainrots - Roblox game",
     description:
       "Crush crates to unlock Brainrots, upgrade your Crusher for more speed and luck, and collect the rarest Brainrots in the game.",
     released: "2025-08-05",
