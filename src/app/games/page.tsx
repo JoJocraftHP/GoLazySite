@@ -5,14 +5,14 @@ import { GAMES } from "@/lib/data";
 export const metadata: Metadata = {
   title: "All Games",
   description:
-    "Browse all GoLazy and LazyGames Roblox games — from Floor is Lava for Brainrots to Crush for Brainrots. Top-rated simulators with millions of plays.",
+    "Browse all GoLazy and LazyGames Roblox games — from Floor is Lava for Brainrots to Crush for Brainrots. Simulators with millions of plays.",
   alternates: {
     canonical: "/games",
   },
   openGraph: {
     title: "All GoLazy Games",
     description:
-      "Browse all GoLazy and LazyGames Roblox games — top-rated simulators with millions of plays and 98%+ community ratings.",
+      "Browse all GoLazy and LazyGames Roblox games — simulators with millions of plays.",
     url: "https://www.golazy.net/games",
     type: "website",
   },

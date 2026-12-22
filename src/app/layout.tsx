@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | GoLazy",
   },
   description:
-    "GoLazy Studios makes hit Roblox games. Play Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training and more — millions of plays, 98%+ ratings.",
+    "GoLazy Studios makes hit Roblox games. Play Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training and more, with millions of plays.",
   keywords:
     "GoLazy, GoLazy Studios, LazyGames, ActiveGames, Roblox game studio, Roblox simulators, Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training, Roblox brainrots games",
   authors: [{ name: "GoLazy" }],
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: "GoLazy - Play Top Roblox Games",
     siteName: "GoLazy",
     description:
-      "GoLazy Studios makes hit Roblox games. Play Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training and more — millions of plays, 98%+ ratings.",
+      "GoLazy Studios makes hit Roblox games. Play Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training and more, with millions of plays.",
     url: "https://www.golazy.net/",
     type: "website",
     locale: "en_US",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     creator: "@GoLazyStudios",
     title: "GoLazy - Play Top Roblox Games",
     description:
-      "GoLazy Studios makes hit Roblox games. Play Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training and more — millions of plays, 98%+ ratings.",
+      "GoLazy Studios makes hit Roblox games. Play Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training and more, with millions of plays.",
     images: [
       {
         url: "/assets/branding/GoLazyBanner.png",
