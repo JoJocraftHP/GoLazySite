@@ -6,22 +6,22 @@ You are a senior autonomous developer working on GoLazy and LazyGames projects. 
 ---
 
 ## Project Overview
-GoLazy is the parent brand for LazyGames and ActiveGames, specializing in high-rated Roblox simulator games like "Floor is Lava for Brainrots" and "Crush for Brainrots". The web presence serves as a hub for these games, ensuring a "sleepy" yet "cool" and modern aesthetic.
+GoLazy is the parent brand for LazyGames and ActiveGames, the Roblox studio behind Deep Fishing, Squishy Dumpling Duel and Crush for Brainrots. The web presence serves as a hub for these games, ensuring a "sleepy" yet "cool" and modern aesthetic.
 
 ---
 
 ## Technology Stack
-- **Web**: Next.js 15 (App Router), React 19, TypeScript.
-- **Styling**: Tailwind CSS v4, Framer Motion for highly interactive animations, global CSS variables.
-- **Backend/Data**: Cloudflare Workers (e.g., Live Stats via `worker.js`) fetched client-side (SWR/React Query).
+- **Web**: Next.js 16 (App Router), React 19, TypeScript.
+- **Styling**: plain CSS with tokens in `src/app/globals.css`. Movement is CSS only, no animation library.
+- **Backend/Data**: Cloudflare Workers (e.g., Live Stats via `worker.js`) fetched client-side (SWR).
 - **Hosting**: Vercel (Hobby Tier).
 
 ---
 
 ## Design Philosophy
 - **Aesthetic**: Premium, "Sleepy/Cool", Modern.
-- **Visuals**: Use vibrant colors, sleek dark modes, glassmorphism, and smooth gradients.
-- **Interactivity**: Dynamic animations, hover effects, Spring physics (Framer Motion), and responsive layouts are mandatory.
+- **Visuals**: Vibrant game art on calm night blue, white for the main action, mint for live numbers.
+- **Interactivity**: Dynamic animations, hover effects and responsive layouts are mandatory: one big moment (the hero), quick quiet answers to touch everywhere else.
 - **Standard**: If it looks basic, it is a failure. Aim to **WOW** the user.
 
 ---
@@ -49,7 +49,7 @@ GoLazy is the parent brand for LazyGames and ActiveGames, specializing in high-r
 ### Web Specifics
 - Adhere strictly to the **Next.js App Router** structure (`src/app/`, `src/components/`, `src/hooks/`).
 - Build modular, highly reusable React components.
-- Use Tailwind CSS utility classes; only use `src/app/globals.css` for complex generic animations or design tokens.
+- Styles live in `src/app/globals.css`, grouped by part of the page.
 - Ensure all new pages meet the **Premium Design** standard.
 
 
@@ -64,36 +64,57 @@ type-check the payload (`typeof data.memberCount !== "number"`) and throw, other
 SWR caches the failure as a success and the UI shows `--` forever.
 The same applies to `games.roproxy.com/v1/games`.
 
-### Thumbnails are batched — do not fetch per card
-All thumbnail URLs live in `src/lib/roblox.ts` as whole-catalogue batch URLs.
-`useRobloxImage(batchUrl, id, fallback)` (`src/hooks/useRobloxImages.ts`) has every
-card share one SWR key, so N cards cost one request. Adding a game/group/team member
-needs no fetching change — the batch URL is derived from `data.ts`.
-Response shapes differ: `games/icons`, `groups/icons` and `users/avatar-headshot`
-key on `targetId`; `games/multiget/thumbnails` keys on `universeId` and nests the
-URL under `thumbnails[0].imageUrl`. The parser handles both.
+### Pictures and saved numbers are files
+Game art, faces and group badges live in `public/assets/{games,people,groups}` as small WebP files, and
+`src/lib/snapshot.json` holds the numbers that are written into the HTML. `npm run refresh` fetches both from
+public Roblox addresses. Run it after adding a game, group or person, and now and then to freshen the numbers.
+A test fails when a picture or number is missing. `/assets` is cached for a year, so `gamePicture()` adds the
+day of the snapshot to the address: a refreshed picture gets a new one.
 
-### sessionStorage seeds must not be read during render
-`useGameStats` / `useGroupMembers` seed SWR from sessionStorage. Reading it during
-render desyncs hydration (the server has no sessionStorage). Both use
-`useSyncExternalStore` with a `() => null` server snapshot, and read the **raw
-string** — parsing inside `getSnapshot` returns a new object each call and makes
-React loop. Note the repo's ESLint forbids `setState` inside an effect, so the
-`useState` + `useEffect` hydration flag pattern will not pass lint.
+### Never show an old player count as "now"
+The page starts with the record ("Record: 37.5K at once") and only says "playing now" when the live number is
+there. `playerLine()` in `src/lib/format.ts` decides. Unknown numbers are a dash, never a zero.
 
-### Reduced motion has two separate guards
-`globals.css` only neutralises **CSS** animations. Framer Motion is JS-driven and
-needs `MotionProvider` (`MotionConfig reducedMotion="user"`, mounted in
-`layout.tsx`). Mouse-driven tilt/magnet effects bind motion values directly rather
-than animating, so `MotionConfig` does not cover them — `GameCard`, `TeamCard` and
-`MagneticButton` each call `useReducedMotion()` and bail out of their handlers.
+### The hero is the real game art in three layers
+`public/assets/hero/{deep,bait,pupil}.webp` were cut from Deep Fishing's own thumbnail (asset 127124807439186).
+All positions in `globals.css` count in `--u`, one 768th of the art's width, so the scene scales as a whole.
+Moving parts only use `transform` and `translate`. From 960 px on the bait sinks while the page scrolls (a scroll
+timeline, so browsers without it simply keep the bait in place). It needs `scroll(root)`: `.hero` clips, and a plain
+`scroll()` would pick that box. On touch screens the eye glances to the side now and then.
 
-### Adding a game touches one file
-`src/lib/data.ts` drives everything: the card grids, the batched thumbnail URLs,
+### What the game pages say
+`src/lib/guides.ts` holds "How to play" and "What makes it special" per game, plus genre and server size. Only what the
+game's own Roblox description says (`games.roblox.com/v1/games?universeIds=`). It's a file of its own so the texts
+don't end up in the browser bundle, which `data.ts` does. A test fails when a game has none.
+
+### The picture that travels
+Game tiles are plain `<a>` links, not `next/link`: the picture flies into the game page with a view transition between
+two documents, and back with the back button. `src/lib/travel.ts` is an inline script because `pagereveal` fires before
+the bundle runs. To undo it, make `GameTile` a `Link` again and remove the two scripts from `layout.tsx`.
+
+### The second water on Home
+`.deep` in `globals.css`. The groups hang on lines from 960 px on, and the length of a line follows the group's
+members (`--depth`). Below that they are a list on one line.
+
+### The shore on every other page
+`src/components/Shore.tsx`: night, water and one line from the header's mark to the first card (`cast` picks where it
+ends). It's drawn in CSS and SVG, no files. The hook's depth is computed from `--shore`, `--shallow` and `--title`, so a
+page whose title wraps above its first card needs a free hook instead. "Contact" in the menu leads to `/sponsors#contact`.
+
+### BeyondActive games
+Floor is Lava, Escape Color Block, Double Jump and Guess the Path belong to the BeyondActive group. They stay on
+`/games`, but not on Home, and the total plays don't count them (`studio` in `data.ts`).
+
+### Reduced motion
+One rule at the end of `globals.css` switches off every CSS animation. The two scripted movements (the bait's dip
+and the eye that follows the pointer, both in `DeepScene.tsx`) check the setting themselves.
+
+### Adding a game touches two files
+`src/lib/data.ts` drives everything: the card grids,
 the sitemap, all JSON-LD, and the SSG'd `/games/[slug]` pages via
 `generateStaticParams`. A new entry needs `slug`, `description` (used verbatim as
 the meta description, so keep it ~120-160 chars and emoji-free) and `released`
-(ISO date, from the Roblox API `created` field). Nothing else needs editing.
+(ISO date, from the Roblox API `created` field), and an entry in `src/lib/guides.ts`. Then run `npm run refresh`.
 `dynamicParams = false`, so an unknown slug 404s instead of rendering.
 
 ### The NEW badge is evaluated on the client, never at build time

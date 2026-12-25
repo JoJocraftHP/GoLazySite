@@ -1,0 +1,102 @@
+{
+  "day": "2026-12-25",
+  "games": {
+    "10526853622": {
+      "visits": 39776759,
+      "favoritedCount": 454925,
+      "peakPlaying": 37451,
+      "upVotes": 74591,
+      "downVotes": 2532
+    },
+    "10096982704": {
+      "visits": 44693633,
+      "favoritedCount": 2424786,
+      "peakPlaying": 12918,
+      "upVotes": 10434,
+      "downVotes": 2705
+    },
+    "8357236286": {
+      "visits": 31413068,
+      "favoritedCount": 222569,
+      "peakPlaying": 16500,
+      "upVotes": 152157,
+      "downVotes": 2817
+    },
+    "7017269091": {
+      "visits": 12546330,
+      "favoritedCount": 454319,
+      "peakPlaying": 5900,
+      "upVotes": 58553,
+      "downVotes": 1066
+    },
+    "9697689575": {
+      "visits": 11819715,
+      "favoritedCount": 626314,
+      "peakPlaying": 5900,
+      "upVotes": 9955,
+      "downVotes": 428
+    },
+    "5792683386": {
+      "visits": 8619798,
+      "favoritedCount": 732927,
+      "peakPlaying": 1900,
+      "upVotes": 49877,
+      "downVotes": 933
+    },
+    "9564163170": {
+      "visits": 6760376,
+      "favoritedCount": 421491,
+      "peakPlaying": 7529,
+      "upVotes": 18149,
+      "downVotes": 1101
+    },
+    "7676176341": {
+      "visits": 3686876,
+      "favoritedCount": 76480,
+      "peakPlaying": 600,
+      "upVotes": 26116,
+      "downVotes": 497
+    },
+    "9697706765": {
+      "visits": 3279520,
+      "favoritedCount": 160571,
+      "peakPlaying": 6615,
+      "upVotes": 6521,
+      "downVotes": 921
+    },
+    "9701551380": {
+      "visits": 1074980,
+      "favoritedCount": 62266,
+      "peakPlaying": 2286,
+      "upVotes": 2080,
+      "downVotes": 235
+    },
+    "10078651002": {
+      "visits": 308662,
+      "favoritedCount": 14347,
+      "peakPlaying": 71,
+      "upVotes": 968,
+      "downVotes": 184
+    },
+    "9697705202": {
+      "visits": 198744,
+      "favoritedCount": 15191,
+      "peakPlaying": 172,
+      "upVotes": 269,
+      "downVotes": 85
+    },
+    "8827308630": {
+      "visits": 57092,
+      "favoritedCount": 231,
+      "peakPlaying": 55,
+      "upVotes": 141,
+      "downVotes": 37
+    }
+  },
+  "groups": {
+    "12416224": 1938800,
+    "33472368": 542554,
+    "34744238": 1382946,
+    "35868694": 1551152
+  }
+}

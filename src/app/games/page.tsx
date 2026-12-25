@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
-import GamesPageClient from "./GamesPageClient";
+import GamesGrid from "./GamesGrid";
+import Shore from "@/components/Shore";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import { GAMES } from "@/lib/data";
+import { gamePicture, savedStat } from "@/lib/numbers";
+
+const DESCRIPTION =
+  "Every Roblox game by GoLazy: Deep Fishing, Squishy Dumpling Duel, Crush for Brainrots, Jetpack Training and more, with live player counts.";
+const SHARE = { url: gamePicture("deep-fishing", "share.jpg"), width: 1200, height: 630, alt: "Deep Fishing" };
 
 export const metadata: Metadata = {
-  title: "All Games",
-  description:
-    "Browse all GoLazy and LazyGames Roblox games — from Floor is Lava for Brainrots to Crush for Brainrots. Simulators with millions of plays.",
-  alternates: {
-    canonical: "/games",
-  },
+  title: "All our Roblox games",
+  description: DESCRIPTION,
+  alternates: { canonical: "/games" },
   openGraph: {
-    title: "All GoLazy Games",
-    description:
-      "Browse all GoLazy and LazyGames Roblox games — simulators with millions of plays.",
+    title: "All our Roblox games | GoLazy",
+    description: DESCRIPTION,
     url: "https://www.golazy.net/games",
     type: "website",
+    siteName: "GoLazy",
+    images: [SHARE],
   },
+  twitter: { card: "summary_large_image", title: "All our Roblox games | GoLazy", description: DESCRIPTION, images: [SHARE] },
 };
 
 const breadcrumbSchema = {
@@ -31,7 +38,7 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "All Games",
+      name: "Games",
       item: "https://www.golazy.net/games",
     },
   ],
@@ -53,6 +60,7 @@ const itemListSchema = {
       // Point at our own canonical page; the Roblox listing is the sameAs
       url: `https://www.golazy.net/games/${g.slug}`,
       sameAs: g.url,
+      image: `https://www.golazy.net${gamePicture(g.slug, "384.webp")}`,
       datePublished: g.released,
       gamePlatform: "Roblox",
       applicationCategory: "Game",
@@ -61,6 +69,8 @@ const itemListSchema = {
     },
   })),
 };
+
+const PLAYS = Object.fromEntries(GAMES.map((game) => [game.universeId, savedStat(game.universeId)?.visits ?? 0]));
 
 export default function GamesPage() {
   return (
@@ -73,7 +83,13 @@ export default function GamesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
-      <GamesPageClient />
+      <SiteHeader />
+      <Shore cast="games" />
+      <main id="main" className="page wrap">
+        <h1>All {GAMES.length} games</h1>
+        <GamesGrid plays={PLAYS} />
+      </main>
+      <SiteFooter />
     </>
   );
 }

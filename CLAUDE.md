@@ -59,7 +59,7 @@ The test: Every changed line should trace directly to the user's request.
 ## 6. Code Standards
 - Adhere strictly to the Next.js App Router structure (`src/app/`, `src/components/`, etc.).
 - Use TypeScript strictly. Prevent `any` types where possible.
-- Use Tailwind CSS v4 utility classes and Framer Motion for animations.
+- Styles are plain CSS with tokens in `src/app/globals.css`; movement is CSS only.
 - Early returns on their own line, never compressed:
   ```typescript
   if (!condition) {
@@ -67,7 +67,7 @@ The test: Every changed line should trace directly to the user's request.
   }
   ```
 - No comments unless asked.
-- Ensure all new pages meet the Premium Design standard (vibrant colors, glassmorphism, dynamic animations).
+- Ensure all new pages meet the Premium Design standard (vibrant game art, calm surfaces, dynamic animations).
 
 ## 7. Goal-Driven Execution
 
