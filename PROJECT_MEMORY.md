@@ -82,6 +82,20 @@ Moving parts only use `transform` and `translate`. From 960 px on the bait sinks
 timeline, so browsers without it simply keep the bait in place). It needs `scroll(root)`: `.hero` clips, and a plain
 `scroll()` would pick that box. On touch screens the eye glances to the side now and then.
 
+### What the game pages say
+`src/lib/guides.ts` holds "How to play" and "What makes it special" per game, plus genre and server size. Only what the
+game's own Roblox description says (`games.roblox.com/v1/games?universeIds=`). It's a file of its own so the texts
+don't end up in the browser bundle, which `data.ts` does. A test fails when a game has none.
+
+### The picture that travels
+Game tiles are plain `<a>` links, not `next/link`: the picture flies into the game page with a view transition between
+two documents, and back with the back button. `src/lib/travel.ts` is an inline script because `pagereveal` fires before
+the bundle runs. To undo it, make `GameTile` a `Link` again and remove the two scripts from `layout.tsx`.
+
+### The second water on Home
+`.deep` in `globals.css`. The groups hang on lines from 960 px on, and the length of a line follows the group's
+members (`--depth`). Below that they are a list on one line.
+
 ### BeyondActive games
 Floor is Lava, Escape Color Block, Double Jump and Guess the Path belong to the BeyondActive group. They stay on
 `/games`, but not on Home, and the total plays don't count them (`studio` in `data.ts`).
@@ -90,12 +104,12 @@ Floor is Lava, Escape Color Block, Double Jump and Guess the Path belong to the 
 One rule at the end of `globals.css` switches off every CSS animation. The two scripted movements (the bait's dip
 and the eye that follows the pointer, both in `DeepScene.tsx`) check the setting themselves.
 
-### Adding a game touches one file
+### Adding a game touches two files
 `src/lib/data.ts` drives everything: the card grids,
 the sitemap, all JSON-LD, and the SSG'd `/games/[slug]` pages via
 `generateStaticParams`. A new entry needs `slug`, `description` (used verbatim as
 the meta description, so keep it ~120-160 chars and emoji-free) and `released`
-(ISO date, from the Roblox API `created` field). Then run `npm run refresh`.
+(ISO date, from the Roblox API `created` field), and an entry in `src/lib/guides.ts`. Then run `npm run refresh`.
 `dynamicParams = false`, so an unknown slug 404s instead of rendering.
 
 ### The NEW badge is evaluated on the client, never at build time

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Game } from "@/lib/data";
 import { gamePicture } from "@/lib/numbers";
@@ -13,9 +12,10 @@ interface Props {
   soon?: boolean;
 }
 
+/** A normal link on purpose: the picture travels into the game page with a view transition between two documents. */
 export default function GameTile({ game, line, wide = false, soon = false }: Props) {
   return (
-    <Link href={`/games/${game.slug}`} className={wide ? "tile tile--wide" : "tile"}>
+    <a href={`/games/${game.slug}`} className={wide ? "tile tile--wide" : "tile"} data-wide={gamePicture(game.slug, "wide.webp")}>
       <Image
         src={gamePicture(game.slug, wide ? "wide.webp" : "384.webp")}
         alt=""
@@ -30,6 +30,6 @@ export default function GameTile({ game, line, wide = false, soon = false }: Pro
         <span className="tile__line">{line}</span>
         {wide && <span className="tile__about">{game.description}</span>}
       </span>
-    </Link>
+    </a>
   );
 }

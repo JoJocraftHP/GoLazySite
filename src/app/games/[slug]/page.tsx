@@ -10,6 +10,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { FEATURED, GAMES, OWN_GAMES, VALUES_URL } from "@/lib/data";
 import { formatNumber } from "@/lib/format";
+import { GUIDES } from "@/lib/guides";
 import { gamePicture, savedStat } from "@/lib/numbers";
 
 const SITE = "https://www.golazy.net";
@@ -36,7 +37,7 @@ export async function generateMetadata({
   const share = { url: gamePicture(game.slug, "share.jpg"), width: 1200, height: 630, alt: game.title };
 
   return {
-    title: `${game.title}, a Roblox game`,
+    title: `${game.title} on Roblox: how to play`,
     description: game.description,
     alternates: { canonical: `/games/${game.slug}` },
     openGraph: {
@@ -69,6 +70,7 @@ export default async function GamePage({
   }
 
   const stat = savedStat(game.universeId);
+  const guide = GUIDES[game.slug];
   const others = OWN_GAMES.filter((other) => other.slug !== game.slug).slice(0, 4);
   const released = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(game.released));
 
@@ -81,6 +83,8 @@ export default async function GamePage({
     sameAs: game.url,
     image: `${SITE}${gamePicture(game.slug, "share.jpg")}`,
     playMode: "MultiPlayer",
+    genre: guide.kind,
+    numberOfPlayers: { "@type": "QuantitativeValue", minValue: 1, maxValue: guide.server },
     gamePlatform: "Roblox",
     applicationCategory: "Game",
     operatingSystem: "Cross-platform",
@@ -116,7 +120,7 @@ export default async function GamePage({
       <SiteHeader />
       <main id="main" className="page wrap">
         <article className="game">
-          <div className="game__picture">
+          <div className="game__picture" data-game-picture="">
             <Image
               src={gamePicture(game.slug, "wide.webp")}
               alt={`${game.title} on Roblox`}
@@ -140,6 +144,24 @@ export default async function GamePage({
         </article>
 
         <GameFacts universeId={game.universeId} saved={stat} released={released} />
+
+        <div className="guide">
+          <section aria-labelledby="how-title">
+            <h2 id="how-title">How to play</h2>
+            <ol className="steps">
+              {guide.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+          <section aria-labelledby="special-title">
+            <h2 id="special-title">What makes it special</h2>
+            <p>{guide.special}</p>
+            <p>
+              {game.title} is a free {guide.kind} on Roblox, with up to {guide.server} players on one server.
+            </p>
+          </section>
+        </div>
 
         {game === FEATURED && (
           <a href={VALUES_URL} className="strip">

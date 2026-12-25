@@ -3,8 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { FEATURED, GAMES, GROUPS, OWN_GAMES, TEAM } from "../src/lib/data.ts";
 import { formatNumber, likedPercent, playerLine } from "../src/lib/format.ts";
+import { GUIDES } from "../src/lib/guides.ts";
 import { busiest, gamePicture, portrait, savedMembers, savedStat, TOTAL_PLAYS } from "../src/lib/numbers.ts";
 import { PAGES } from "../src/lib/pages.ts";
+import { TRAVEL } from "../src/lib/travel.ts";
 import { readStats, within } from "../src/lib/stats.ts";
 
 const inPublic = (path) => new URL(`../public${path.split("?")[0]}`, import.meta.url);
@@ -117,4 +119,18 @@ test("the installed app says what the page says, and points at no missing file",
   }
 
   assert.doesNotMatch(readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8"), /browserconfig/);
+});
+
+test("every game says how to play it, in plain words", () => {
+  assert.deepEqual(Object.keys(GUIDES).sort(), GAMES.map((game) => game.slug).sort());
+
+  for (const [slug, guide] of Object.entries(GUIDES)) {
+    assert.equal(guide.steps.length, 3, slug);
+    assert.ok(guide.server > 1, slug);
+    assert.doesNotMatch([guide.kind, guide.special, ...guide.steps].join(" "), /[!\u2014]|\p{Extended_Pictographic}/u, slug);
+  }
+});
+
+test("the script for the travelling picture is valid JavaScript", () => {
+  assert.doesNotThrow(() => new Function(TRAVEL));
 });

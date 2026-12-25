@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import CopyText from "@/components/CopyText";
 import DeepScene from "@/components/DeepScene";
 import GameTile from "@/components/GameTile";
 import SiteFooter from "@/components/SiteFooter";
@@ -36,11 +38,17 @@ const VALUE_ITEMS = [
   { file: "dragon-skin", width: 128, height: 160 },
 ];
 
+const SPONSOR_MESSAGE = `Hi JoJocraftHP, I'm [name] from [company].
+We'd like to work with you on [game].
+Our idea: [one or two sentences]
+When we'd like to start: [month]`;
+
 export default function Home() {
   const stat = savedStat(FEATURED.universeId);
   const liked = stat ? likedPercent(stat.upVotes, stat.downVotes) : null;
   const more = OWN_GAMES.filter((game) => game !== FEATURED).slice(0, 6);
   const groups = [...GROUPS].sort((a, b) => (savedMembers(b.id) ?? 0) - (savedMembers(a.id) ?? 0));
+  const most = savedMembers(groups[0].id) ?? 1;
 
   return (
     <>
@@ -118,18 +126,30 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section wrap studio" aria-labelledby="studio-title">
-          <div>
-            <h2 id="studio-title">The people behind the games</h2>
-            <p className="studio__text">
-              GoLazy started in 2023, run by developers who have been building on Roblox since 2017. LazyGames, ActiveGames
-              and CrashSmash are all us.
-            </p>
+        <div className="deep">
+          <section className="wrap studio" aria-labelledby="studio-title">
+            <div className="studio__about">
+              <h2 id="studio-title">The people behind the games</h2>
+              <p className="studio__text">
+                GoLazy started in 2023, run by developers who have been building on Roblox since 2017. LazyGames, ActiveGames
+                and CrashSmash are all us.
+              </p>
+              <dl className="totals">
+                <div>
+                  <dt>plays</dt>
+                  <dd>{formatNumber(TOTAL_PLAYS)}</dd>
+                </div>
+                <div>
+                  <dt>group members</dt>
+                  <dd>{formatNumber(TOTAL_MEMBERS)}</dd>
+                </div>
+              </dl>
+            </div>
             <ul className="people">
               {TEAM.map((person) => (
                 <li key={person.userId}>
                   <a href={`https://www.roblox.com/users/${person.userId}/profile`}>
-                    <Image src={portrait("people", person.userId)} alt="" width={48} height={48} loading="lazy" />
+                    <Image src={portrait("people", person.userId)} alt="" width={72} height={72} loading="lazy" />
                     <span>
                       <strong>{person.name}</strong>
                       <small>{person.role}</small>
@@ -138,63 +158,71 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
-            <dl className="totals">
-              <div>
-                <dt>plays</dt>
-                <dd>{formatNumber(TOTAL_PLAYS)}</dd>
-              </div>
-              <div>
-                <dt>group members</dt>
-                <dd>{formatNumber(TOTAL_MEMBERS)}</dd>
-              </div>
-            </dl>
-            <h3 className="groups__title">Our Roblox groups</h3>
-            <ul className="groups">
-              {groups.map((group) => (
-                <li key={group.id}>
-                  <a href={group.url}>
-                    <Image src={portrait("groups", group.id)} alt="" width={44} height={44} loading="lazy" />
-                    <span>
-                      <strong>{group.name}</strong>
-                      <small>{group.home}</small>
-                    </span>
-                    <span className="groups__count">{formatNumber(savedMembers(group.id))}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+            <div className="studio__groups">
+              <h3 className="groups__title">Our Roblox groups</h3>
+              <ul className="groups">
+                {groups.map((group) => (
+                  <li key={group.id} style={{ "--depth": (savedMembers(group.id) ?? 0) / most } as CSSProperties}>
+                    <a href={group.url}>
+                      <Image src={portrait("groups", group.id)} alt="" width={72} height={72} loading="lazy" />
+                      <span className="groups__name">
+                        <strong>{group.name}</strong>
+                        <small>{group.home}</small>
+                      </span>
+                      <span className="groups__count">
+                        {formatNumber(savedMembers(group.id))}
+                        <small> members</small>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </div>
 
         <div id="contact">
           <section className="section wrap sponsor" aria-labelledby="sponsor-title">
             <div>
               <h2 id="sponsor-title">Brand or sponsor?</h2>
-              <p className="soft">
-                {BUSINESS_EMAIL
-                  ? "Tell us what you have in mind and which game you mean."
-                  : "Ask for JoJocraftHP on our Discord and say which game you mean."}
-              </p>
-              <div className="contact__links">
-                {BUSINESS_EMAIL ? (
-                  <a href={`mailto:${BUSINESS_EMAIL}`} className="button button--main">
-                    {BUSINESS_EMAIL}
-                  </a>
-                ) : (
-                  <a href={DISCORD_URL} className="button button--main">
-                    Message us on Discord
-                  </a>
-                )}
-              </div>
+              {BUSINESS_EMAIL ? (
+                <>
+                  <p className="soft">Tell us what you have in mind and which game you mean.</p>
+                  <div className="contact__links">
+                    <a href={`mailto:${BUSINESS_EMAIL}`} className="button button--main">
+                      {BUSINESS_EMAIL}
+                    </a>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="soft">Write to JoJocraftHP, our founder. We answer on Discord, so you need a free Discord account.</p>
+                  <ol className="steps">
+                    <li>The button opens an invite to our server, called LazyGames. Accept it.</li>
+                    <li>Search the server for JoJocraftHP and open a direct message.</li>
+                    <li>Say who you are, which game you mean and what you have in mind.</li>
+                  </ol>
+                  <div className="contact__links">
+                    <a href={DISCORD_URL} className="button button--main">
+                      Open our Discord
+                    </a>
+                    <CopyText text={SPONSOR_MESSAGE} label="Copy a message to fill in" />
+                  </div>
+                </>
+              )}
             </div>
             <div>
               <h3 className="records__title">Most players at once</h3>
               <ul className="records">
-                {busiest(3).map((game) => (
+                {busiest(3).map((game, index) => (
                   <li key={game.slug}>
-                    <Image src={gamePicture(game.slug, "384.webp")} alt="" width={384} height={384} loading="lazy" />
+                    <Image
+                      src={gamePicture(game.slug, index === 0 ? "wide.webp" : "384.webp")}
+                      alt=""
+                      width={index === 0 ? 768 : 384}
+                      height={index === 0 ? 432 : 384}
+                      loading="lazy"
+                    />
                     <strong>{formatNumber(savedStat(game.universeId)?.peakPlaying)}</strong>
                     <span>{game.title}</span>
                   </li>

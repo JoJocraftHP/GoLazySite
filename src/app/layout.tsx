@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { DISCORD_URL, GROUPS, X_URL } from "@/lib/data";
 import { gamePicture } from "@/lib/numbers";
+import { AHEAD, TRAVEL } from "@/lib/travel";
 
 const quicksand = Quicksand({ subsets: ["latin"], variable: "--fw-quicksand", display: "swap" });
 
@@ -112,8 +113,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${quicksand.variable} ${fredoka.variable}`}>
+    <html lang="en" className={`${quicksand.variable} ${fredoka.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: TRAVEL }} />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: AHEAD }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
         {children}
