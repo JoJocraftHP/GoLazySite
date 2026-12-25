@@ -1,30 +1,41 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import AmbientBackground from "@/components/AmbientBackground";
+import Image from "next/image";
+import Link from "next/link";
+import GameTile from "@/components/GameTile";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { OWN_GAMES } from "@/lib/data";
+import { formatNumber } from "@/lib/format";
+import { savedStat } from "@/lib/numbers";
 
 export const metadata: Metadata = {
-  title: "404 — Page Not Found | GoLazy",
-  description: "The page you were looking for doesn't exist.",
+  title: "Page not found",
+  description: "There is no page at this address on golazy.net.",
+  alternates: { canonical: null },
 };
 
 export default function NotFound() {
   return (
     <>
-      <AmbientBackground />
-
-      <div className="not-found" role="main">
-        <div className="not-found__content">
-          <p className="not-found__eyebrow">Error 404</p>
-          <h1 className="not-found__title">Lost in Space</h1>
-          <p className="not-found__body">
-            This page drifted off into the void. Let&apos;s get you back to
-            safety.
-          </p>
-          <Link href="/" className="btn btn--primary btn--lg">
-            Back to GoLazy
-          </Link>
+      <SiteHeader />
+      <main id="main" className="page wrap">
+        <div className="lost">
+          <Image src="/assets/hero/mark.webp" alt="" width={120} height={120} />
+          <div>
+            <h1>Nothing on the hook</h1>
+            <p>There is no page at this address. The games are still here.</p>
+            <Link href="/games" className="button button--main">
+              See all games
+            </Link>
+          </div>
         </div>
-      </div>
+        <div className="tiles tiles--four">
+          {OWN_GAMES.slice(0, 4).map((game) => (
+            <GameTile key={game.slug} game={game} line={`${formatNumber(savedStat(game.universeId)?.visits)} plays`} />
+          ))}
+        </div>
+      </main>
+      <SiteFooter />
     </>
   );
 }

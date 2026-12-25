@@ -1,77 +1,43 @@
 import type { Metadata, Viewport } from "next";
-import { Quicksand, Fredoka, Comfortaa } from "next/font/google";
+import { Quicksand, Fredoka } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import MotionProvider from "@/components/MotionProvider";
+import { DISCORD_URL, GROUPS, X_URL } from "@/lib/data";
+import { gamePicture } from "@/lib/numbers";
 
-const quicksand = Quicksand({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--fw-quicksand",
-  display: "swap",
-});
+const quicksand = Quicksand({ subsets: ["latin"], variable: "--fw-quicksand", display: "swap" });
 
-const fredoka = Fredoka({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--fw-fredoka",
-  display: "swap",
-});
+const fredoka = Fredoka({ subsets: ["latin"], variable: "--fw-fredoka", display: "swap" });
 
-const comfortaa = Comfortaa({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--fw-comfortaa",
-  display: "swap",
-});
+const TITLE = "GoLazy - the Roblox studio behind Deep Fishing";
+const DESCRIPTION =
+  "GoLazy makes Roblox games: Deep Fishing, Squishy Dumpling Duel, Crush for Brainrots, Jetpack Training and more. Play them, look up trading values and use our free tools.";
+const SHARE = { url: gamePicture("deep-fishing", "share.jpg"), width: 1200, height: 630, alt: "Deep Fishing, a Roblox game by GoLazy" };
 
 export const metadata: Metadata = {
-  title: {
-    default: "GoLazy - Play Top Roblox Games",
-    template: "%s | GoLazy",
-  },
-  description:
-    "GoLazy Studios makes hit Roblox games. Play Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training and more, with millions of plays.",
-  keywords:
-    "GoLazy, GoLazy Studios, LazyGames, ActiveGames, Roblox game studio, Roblox simulators, Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training, Roblox brainrots games",
+  title: { default: TITLE, template: "%s | GoLazy" },
+  description: DESCRIPTION,
   authors: [{ name: "GoLazy" }],
-  robots: "index, follow",
   metadataBase: new URL("https://www.golazy.net"),
   alternates: { canonical: "/" },
   openGraph: {
-    title: "GoLazy - Play Top Roblox Games",
+    title: TITLE,
     siteName: "GoLazy",
-    description:
-      "GoLazy Studios makes hit Roblox games. Play Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training and more, with millions of plays.",
+    description: DESCRIPTION,
     url: "https://www.golazy.net/",
     type: "website",
     locale: "en_US",
-    images: [
-      {
-        url: "/assets/branding/GoLazyBanner.png",
-        secureUrl: "https://www.golazy.net/assets/branding/GoLazyBanner.png",
-        type: "image/png",
-        width: 1920,
-        height: 678,
-        alt: "GoLazy - Parent brand of LazyGames and ActiveGames",
-      },
-    ],
+    images: [SHARE],
   },
   twitter: {
     card: "summary_large_image",
     site: "@GoLazyStudios",
     creator: "@GoLazyStudios",
-    title: "GoLazy - Play Top Roblox Games",
-    description:
-      "GoLazy Studios makes hit Roblox games. Play Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training and more, with millions of plays.",
-    images: [
-      {
-        url: "/assets/branding/GoLazyBanner.png",
-        alt: "GoLazy - Parent brand of LazyGames and ActiveGames",
-      },
-    ],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [SHARE],
   },
   formatDetection: {
     email: false,
@@ -106,13 +72,13 @@ export const metadata: Metadata = {
   },
   manifest: "/assets/branding/GoLazyFav/site.webmanifest",
   other: {
-    "msapplication-TileColor": "#0a0a0f",
+    "msapplication-TileColor": "#0b0d1a",
     "msapplication-config": "/assets/branding/GoLazyFav/browserconfig.xml",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0f",
+  themeColor: "#0b0d1a",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -122,26 +88,14 @@ export const viewport: Viewport = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://www.golazy.net/#organization",
   name: "GoLazy",
-  alternateName: ["GoLazy Studios", "LazyGames", "ActiveGames"],
+  alternateName: ["GoLazy Studios", "LazyGames", "ActiveGames", "CrashSmash"],
   url: "https://www.golazy.net",
   logo: "https://www.golazy.net/assets/branding/GoLazyBraindingMain.png",
-  description:
-    "Parent brand of LazyGames and ActiveGames. We specialize in high-rated, innovative titles that define the platform.",
+  description: "Roblox game studio behind Deep Fishing, Squishy Dumpling Duel and Crush for Brainrots.",
   foundingDate: "2023",
-  sameAs: [
-    "https://discord.gg/UnhZDUH93X",
-    "https://x.com/GoLazyStudios",
-    "https://www.roblox.com/communities/33472368/LazyGameStudios",
-    "https://www.roblox.com/communities/35868694/ActiveGameStudios",
-    "https://www.roblox.com/communities/34744238/LazyGames",
-    "https://www.roblox.com/communities/12416224/CrashSmash",
-  ],
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer support",
-    url: "https://discord.gg/UnhZDUH93X",
-  },
+  sameAs: [DISCORD_URL, X_URL, ...GROUPS.map((group) => group.url)],
 };
 
 const websiteJsonLd = {
@@ -159,41 +113,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${quicksand.variable} ${fredoka.variable} ${comfortaa.variable}`}
-    >
-      <head>
-        <link rel="preconnect" href="https://thumbnails.roproxy.com" crossOrigin="" />
-        <link rel="preconnect" href="https://livestatsupdate.jojocrafthdyt.workers.dev" crossOrigin="" />
-        <link rel="dns-prefetch" href="https://games.roproxy.com" />
-        <link rel="dns-prefetch" href="https://groups.roproxy.com" />
-        <link
-          rel="preload"
-          href="/assets/branding/GoLazyGameCard.png"
-          as="image"
-          fetchPriority="high"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteJsonLd),
-          }}
-        />
-      </head>
-      <body
-        style={{
-          fontFamily:
-            "var(--fw-quicksand), Quicksand, Comfortaa, sans-serif",
-        }}
-      >
-        <MotionProvider>{children}</MotionProvider>
+    <html lang="en" className={`${quicksand.variable} ${fredoka.variable}`}>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
+        {children}
         <Analytics />
         <SpeedInsights />
         <Script

@@ -1,19 +1,54 @@
+/** 9,999 in full, then 12.3K, 1.2M. An unknown number is a dash, never a zero. */
 export function formatNumber(n: number | null | undefined): string {
-  if (typeof n !== "number" || isNaN(n)) return "--";
-  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + "M";
-  if (n >= 1_000) return (n / 1_000).toFixed(1) + "K";
-  return n.toLocaleString();
+  if (typeof n !== "number" || !Number.isFinite(n)) {
+    return "–";
+  }
+
+  if (n < 10_000) {
+    return Math.round(n).toLocaleString("en-US");
+  }
+
+  if (n < 999_950) {
+    return `${trim(n / 1_000)}K`;
+  }
+
+  if (n < 999_950_000) {
+    return `${trim(n / 1_000_000)}M`;
+  }
+
+  return `${trim(n / 1_000_000_000)}B`;
 }
 
-export function ccuDisplay(
-  playing: number | null | undefined,
-  peak: number | null | undefined
-): { value: number; isPeak: boolean } | null {
-  if (typeof playing !== "number") {
+function trim(n: number): string {
+  return n.toFixed(1).replace(/\.0$/, "");
+}
+
+/** Share of thumbs up, or null when nobody voted. */
+export function likedPercent(up: number | null, down: number | null): number | null {
+  if (up === null || down === null || up + down === 0) {
     return null;
   }
-  if (playing < 50 && typeof peak === "number" && peak > playing) {
-    return { value: peak, isPeak: true };
+
+  return Math.round((up / (up + down)) * 100);
+}
+
+/** Under this many players the record says more than the moment. */
+export const QUIET_BELOW = 50;
+
+export interface PlayerLine {
+  live: boolean;
+  text: string;
+}
+
+/** What to write about players: the live count, or the record while it's unknown or quiet. */
+export function playerLine(playing: number | null | undefined, peak: number | null | undefined): PlayerLine | null {
+  if (typeof playing === "number" && (playing >= QUIET_BELOW || !peak)) {
+    return { live: true, text: `${playing.toLocaleString("en-US")} playing now` };
   }
-  return { value: playing, isPeak: false };
+
+  if (typeof peak === "number" && peak > 0) {
+    return { live: false, text: `Record: ${formatNumber(peak)} at once` };
+  }
+
+  return null;
 }

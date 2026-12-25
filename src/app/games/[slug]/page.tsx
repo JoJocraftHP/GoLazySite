@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import GameDetailClient from "./GameDetailClient";
-import { GAMES } from "@/lib/data";
+import Image from "next/image";
+import Link from "next/link";
+import GameFacts from "./GameFacts";
+import GameTile from "@/components/GameTile";
+import PlayerTag from "@/components/PlayerTag";
+import ShareButton from "@/components/ShareButton";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { FEATURED, GAMES, OWN_GAMES, VALUES_URL } from "@/lib/data";
+import { formatNumber } from "@/lib/format";
+import { gamePicture, savedStat } from "@/lib/numbers";
 
 const SITE = "https://www.golazy.net";
 
@@ -24,21 +33,25 @@ export async function generateMetadata({
   }
 
   const url = `${SITE}/games/${game.slug}`;
+  const share = { url: gamePicture(game.slug, "share.jpg"), width: 1200, height: 630, alt: game.title };
 
   return {
-    title: game.title,
+    title: `${game.title}, a Roblox game`,
     description: game.description,
     alternates: { canonical: `/games/${game.slug}` },
     openGraph: {
       title: `${game.title} | GoLazy`,
       description: game.description,
       url,
-      type: "article",
+      type: "website",
+      siteName: "GoLazy",
+      images: [share],
     },
     twitter: {
       card: "summary_large_image",
       title: `${game.title} | GoLazy`,
       description: game.description,
+      images: [share],
     },
   };
 }
@@ -55,6 +68,10 @@ export default async function GamePage({
     notFound();
   }
 
+  const stat = savedStat(game.universeId);
+  const others = OWN_GAMES.filter((other) => other.slug !== game.slug).slice(0, 4);
+  const released = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(game.released));
+
   const gameSchema = {
     "@context": "https://schema.org",
     "@type": "VideoGame",
@@ -62,6 +79,7 @@ export default async function GamePage({
     description: game.description,
     url: `${SITE}/games/${game.slug}`,
     sameAs: game.url,
+    image: `${SITE}${gamePicture(game.slug, "share.jpg")}`,
     playMode: "MultiPlayer",
     gamePlatform: "Roblox",
     applicationCategory: "Game",
@@ -75,7 +93,7 @@ export default async function GamePage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-      { "@type": "ListItem", position: 2, name: "All Games", item: `${SITE}/games` },
+      { "@type": "ListItem", position: 2, name: "Games", item: `${SITE}/games` },
       {
         "@type": "ListItem",
         position: 3,
@@ -95,7 +113,58 @@ export default async function GamePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <GameDetailClient game={game} />
+      <SiteHeader />
+      <main id="main" className="page wrap">
+        <article className="game">
+          <div className="game__picture">
+            <Image
+              src={gamePicture(game.slug, "wide.webp")}
+              alt={`${game.title} on Roblox`}
+              width={768}
+              height={432}
+              priority
+              fetchPriority="high"
+            />
+          </div>
+          <div className="game__text">
+            <h1>{game.title}</h1>
+            <p>{game.description}</p>
+            <div className="game__actions">
+              <a href={game.url} className="button button--main">
+                Play on Roblox
+              </a>
+              <ShareButton path={`/games/${game.slug}`} title={game.title} />
+            </div>
+            <PlayerTag universeId={game.universeId} peak={stat?.peakPlaying ?? null} />
+          </div>
+        </article>
+
+        <GameFacts universeId={game.universeId} saved={stat} released={released} />
+
+        {game === FEATURED && (
+          <a href={VALUES_URL} className="strip">
+            <span>
+              <strong>Trading in {game.title}?</strong> Look up what your pets, skins and relics are worth.
+            </span>
+            <span className="strip__go">Open values</span>
+          </a>
+        )}
+
+        <section className="game__more" aria-labelledby="others-title">
+          <div className="section__head">
+            <h2 id="others-title">Play next</h2>
+            <Link href="/games" className="more">
+              All {GAMES.length} games
+            </Link>
+          </div>
+          <div className="tiles tiles--four">
+            {others.map((other) => (
+              <GameTile key={other.slug} game={other} line={`${formatNumber(savedStat(other.universeId)?.visits)} plays`} />
+            ))}
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
     </>
   );
 }
