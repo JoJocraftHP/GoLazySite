@@ -9,7 +9,7 @@ import ShareButton from "@/components/ShareButton";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { FEATURED, GAMES, OWN_GAMES, VALUES_URL } from "@/lib/data";
-import { formatNumber } from "@/lib/format";
+import { formatNumber, gamePageTitle } from "@/lib/format";
 import { GUIDES } from "@/lib/guides";
 import { gamePicture, savedStat } from "@/lib/numbers";
 
@@ -37,7 +37,7 @@ export async function generateMetadata({
   const share = { url: gamePicture(game.slug, "share.jpg"), width: 1200, height: 630, alt: game.title };
 
   return {
-    title: `${game.title} on Roblox: how to play`,
+    title: { absolute: gamePageTitle(game.title) },
     description: game.description,
     alternates: { canonical: `/games/${game.slug}` },
     openGraph: {

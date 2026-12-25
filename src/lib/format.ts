@@ -52,3 +52,11 @@ export function playerLine(playing: number | null | undefined, peak: number | nu
 
   return null;
 }
+
+/** Search results cut titles after about 60 characters, so our name only follows where it still fits. */
+export function gamePageTitle(game: string): string {
+  const title = `${game} on Roblox: how to play`;
+  const named = `${title} | GoLazy`;
+
+  return named.length <= 60 ? named : title;
+}

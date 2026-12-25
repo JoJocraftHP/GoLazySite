@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { FEATURED, GAMES, GROUPS, OWN_GAMES, TEAM } from "../src/lib/data.ts";
-import { formatNumber, likedPercent, playerLine } from "../src/lib/format.ts";
+import { formatNumber, gamePageTitle, likedPercent, playerLine } from "../src/lib/format.ts";
 import { GUIDES } from "../src/lib/guides.ts";
 import { busiest, gamePicture, portrait, PLAYS_LABEL, savedMembers, savedStat, TOTAL_PLAYS } from "../src/lib/numbers.ts";
 import { PAGES } from "../src/lib/pages.ts";
@@ -139,4 +139,16 @@ test("every game says how to play it, in plain words", () => {
 
 test("the script for the travelling picture is valid JavaScript", () => {
   assert.doesNotThrow(() => new Function(TRAVEL));
+});
+
+test("a game page's title fits a search result, with the game and Roblox in it", () => {
+  assert.equal(gamePageTitle("Deep Fishing"), "Deep Fishing on Roblox: how to play | GoLazy");
+  assert.equal(gamePageTitle("Escape Color Block for Brainrots"), "Escape Color Block for Brainrots on Roblox: how to play");
+
+  for (const game of GAMES) {
+    const title = gamePageTitle(game.title);
+
+    assert.ok(title.length <= 60, `${title} (${title.length})`);
+    assert.ok(title.startsWith(`${game.title} on Roblox`), title);
+  }
 });

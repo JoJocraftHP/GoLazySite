@@ -62,8 +62,8 @@ export default function DeepScene({ game, peak }: { game: Game; peak: number | n
   return (
     <div className="scene" ref={scene}>
       <div className="scene__deep">
-        <Image src="/assets/hero/deep.webp" alt="" width={768} height={432} priority fetchPriority="high" />
-        <Image src="/assets/hero/pupil.webp" alt="" width={60} height={168} priority className="scene__pupil" />
+        <Image src="/assets/hero/deep.webp" alt="" width={768} height={432} priority fetchPriority="high" decoding="sync" />
+        <Image src="/assets/hero/pupil.webp" alt="" width={60} height={168} priority decoding="sync" className="scene__pupil" />
       </div>
       <Image src="/assets/hero/mark.webp" alt="" width={480} height={479} priority className="scene__mark" />
       <svg className="scene__rod" viewBox="0 0 220 110" aria-hidden="true">
