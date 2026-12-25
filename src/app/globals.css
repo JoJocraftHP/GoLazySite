@@ -183,6 +183,12 @@ p {
   }
 }
 
+@media (max-width: 349px) {
+  .header__name {
+    display: none;
+  }
+}
+
 .products {
   position: relative;
   margin-left: -6px;
@@ -515,6 +521,17 @@ p {
   top: calc(158 * var(--u));
   left: calc(198 * var(--u));
   transform: translateX(-50%);
+}
+
+@media (max-width: 349px) {
+  .scene__tag {
+    transform: translateX(-40%);
+  }
+
+  .scene__tag .tag {
+    padding-inline: 8px;
+    font-size: 0.8125rem;
+  }
 }
 
 @keyframes float {

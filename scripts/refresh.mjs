@@ -41,7 +41,6 @@ async function pictures() {
 
     if (icon) {
       const source = await picture(icon);
-      await sharp(source).resize(192, 192).webp({ quality: 80 }).toFile(`${OUT}${game.slug}-192.webp`);
       await sharp(source).resize(384, 384).webp({ quality: 78 }).toFile(`${OUT}${game.slug}-384.webp`);
     }
 

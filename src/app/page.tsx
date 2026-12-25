@@ -17,7 +17,7 @@ import {
   X_URL,
 } from "@/lib/data";
 import { formatNumber, likedPercent } from "@/lib/format";
-import { savedMembers, savedStat, TOTAL_MEMBERS, TOTAL_PLAYS } from "@/lib/numbers";
+import { portrait, savedMembers, savedStat, TOTAL_MEMBERS, TOTAL_PLAYS } from "@/lib/numbers";
 
 const TOOL_LINKS = [
   { name: "DevEx calculator", path: "devex-calculator" },
@@ -120,7 +120,7 @@ export default function Home() {
 
         <section className="section wrap studio" aria-labelledby="studio-title">
           <div>
-            <h2 id="studio-title">Seven people, nine games</h2>
+            <h2 id="studio-title">The people behind the games</h2>
             <p className="studio__text">
               GoLazy started in 2023, run by developers who have been building on Roblox since 2017. LazyGames, ActiveGames
               and CrashSmash are all us.
@@ -129,7 +129,7 @@ export default function Home() {
               {TEAM.map((person) => (
                 <li key={person.userId}>
                   <a href={`https://www.roblox.com/users/${person.userId}/profile`}>
-                    <Image src={`/assets/people/${person.userId}.webp`} alt="" width={48} height={48} loading="lazy" />
+                    <Image src={portrait("people", person.userId)} alt="" width={48} height={48} loading="lazy" />
                     <span>
                       <strong>{person.name}</strong>
                       <small>{person.role}</small>
@@ -155,7 +155,7 @@ export default function Home() {
               {groups.map((group) => (
                 <li key={group.id}>
                   <a href={group.url}>
-                    <Image src={`/assets/groups/${group.id}.webp`} alt="" width={44} height={44} loading="lazy" />
+                    <Image src={portrait("groups", group.id)} alt="" width={44} height={44} loading="lazy" />
                     <span>
                       <strong>{group.name}</strong>
                       <small>{group.home}</small>

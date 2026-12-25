@@ -73,7 +73,6 @@ export const metadata: Metadata = {
   manifest: "/assets/branding/GoLazyFav/site.webmanifest",
   other: {
     "msapplication-TileColor": "#0b0d1a",
-    "msapplication-config": "/assets/branding/GoLazyFav/browserconfig.xml",
   },
 };
 

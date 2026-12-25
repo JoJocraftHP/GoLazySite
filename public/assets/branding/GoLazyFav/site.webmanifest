@@ -1,7 +1,7 @@
 {
   "name": "GoLazy",
   "short_name": "GoLazy",
-  "description": "GoLazy Studios — top-rated Roblox games including Floor is Lava for Brainrots, Crush for Brainrots, Jetpack Training and more.",
+  "description": "The studio behind Deep Fishing and more Roblox games: live player counts, item values and where to play.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

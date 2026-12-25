@@ -31,6 +31,10 @@ export const TOTAL_PLAYS = OWN_GAMES.reduce((sum, game) => sum + (savedStat(game
 export const TOTAL_MEMBERS = GROUPS.reduce((sum, group) => sum + (savedMembers(group.id) ?? 0), 0);
 
 /** Pictures are cached for a year, so the address changes with the day they were fetched. */
-export function gamePicture(slug: string, kind: "192.webp" | "384.webp" | "wide.webp" | "share.jpg"): string {
+export function portrait(of: "people" | "groups", id: string): string {
+  return `/assets/${of}/${id}.webp?v=${snapshot.day}`;
+}
+
+export function gamePicture(slug: string, kind: "384.webp" | "wide.webp" | "share.jpg"): string {
   return `/assets/games/${slug}-${kind}?v=${snapshot.day}`;
 }

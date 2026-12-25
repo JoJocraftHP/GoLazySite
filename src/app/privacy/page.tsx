@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { DISCORD_URL } from "@/lib/data";
+import { gamePicture } from "@/lib/numbers";
+
+const DESCRIPTION = "What golazy.net measures, what your browser keeps, and who else is involved.";
+const SHARE = { url: gamePicture("deep-fishing", "share.jpg"), width: 1200, height: 630, alt: "Deep Fishing" };
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "What golazy.net measures, what your browser keeps, and who else is involved.",
+  description: DESCRIPTION,
   alternates: { canonical: "/privacy" },
+  openGraph: { title: "Privacy | GoLazy", description: DESCRIPTION, url: "/privacy", type: "website", siteName: "GoLazy", images: [SHARE] },
+  twitter: { card: "summary_large_image", title: "Privacy | GoLazy", description: DESCRIPTION, images: [SHARE] },
 };
 
 export default function PrivacyPage() {
@@ -35,7 +41,7 @@ export default function PrivacyPage() {
 
         <h2>What stays on your device</h2>
         <p>
-          The values pages remember the trade you&apos;re putting together, your place in the list and the last prices, so
+          The values pages remember the trade you&apos;re putting together, the items you mark, your place in the list and the last prices, so
           they open faster. That stays in your browser. Clearing your browser data removes it.
         </p>
 

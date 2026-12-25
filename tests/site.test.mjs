@@ -3,8 +3,9 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { FEATURED, GAMES, GROUPS, OWN_GAMES, TEAM } from "../src/lib/data.ts";
 import { formatNumber, likedPercent, playerLine } from "../src/lib/format.ts";
-import { gamePicture, savedMembers, savedStat, TOTAL_PLAYS } from "../src/lib/numbers.ts";
+import { gamePicture, portrait, savedMembers, savedStat, TOTAL_PLAYS } from "../src/lib/numbers.ts";
 import { PAGES } from "../src/lib/pages.ts";
+import { readStats, within } from "../src/lib/stats.ts";
 
 const inPublic = (path) => new URL(`../public${path.split("?")[0]}`, import.meta.url);
 
@@ -33,12 +34,29 @@ test("players: live when known, the record when quiet or unknown, nothing when n
   assert.equal(playerLine(null, null), null);
 });
 
+test("an odd statistics answer never breaks the page or shows a zero that is not true", () => {
+  const good = { id: 7, playing: 0, visits: 1_200, favoritedCount: 30, peakPlaying: 90, upVotes: 4, downVotes: 0 };
+
+  assert.deepEqual(readStats([null, "x", { playing: 5 }, good]), [good]);
+  assert.deepEqual(readStats([{ id: 7, playing: "12", visits: 0, peakPlaying: 0 }]), [
+    { id: 7, playing: null, visits: null, favoritedCount: null, peakPlaying: null, upVotes: null, downVotes: null },
+  ]);
+  assert.throws(() => readStats([null]), /no game data/);
+  assert.throws(() => readStats({ error: "busy" }), /no game data/);
+});
+
+test("a source that never answers is given up", async () => {
+  const signal = within(20);
+  await new Promise((resolve) => signal.addEventListener("abort", resolve));
+  assert.ok(signal.aborted);
+});
+
 test("every game has its own address, its pictures and saved numbers", () => {
   assert.equal(new Set(GAMES.map((game) => game.slug)).size, GAMES.length);
   assert.equal(new Set(GAMES.map((game) => game.universeId)).size, GAMES.length);
 
   for (const game of GAMES) {
-    for (const kind of ["192.webp", "384.webp", "wide.webp", "share.jpg"]) {
+    for (const kind of ["384.webp", "wide.webp", "share.jpg"]) {
       assert.ok(existsSync(inPublic(gamePicture(game.slug, kind))), `${game.slug} ${kind}`);
     }
 
@@ -49,11 +67,11 @@ test("every game has its own address, its pictures and saved numbers", () => {
 
 test("every person and group has a picture, every group a member count", () => {
   for (const person of TEAM) {
-    assert.ok(existsSync(inPublic(`/assets/people/${person.userId}.webp`)), person.name);
+    assert.ok(existsSync(inPublic(portrait("people", person.userId))), person.name);
   }
 
   for (const group of GROUPS) {
-    assert.ok(existsSync(inPublic(`/assets/groups/${group.id}.webp`)), group.name);
+    assert.ok(existsSync(inPublic(portrait("groups", group.id))), group.name);
     assert.ok(savedMembers(group.id) > 0, group.name);
   }
 });
@@ -77,4 +95,16 @@ test("search engines find every page and both sitemaps", () => {
   assert.match(robots, /^Sitemap: https:\/\/www\.golazy\.net\/sitemap\.xml$/m);
   assert.match(robots, /^Sitemap: https:\/\/www\.golazy\.net\/values\/sitemap\.xml$/m);
   assert.ok(!paths.some((path) => path.startsWith("/team") || path.startsWith("/hq")));
+});
+
+test("the installed app says what the page says, and points at no missing file", () => {
+  const manifest = JSON.parse(readFileSync(inPublic("/assets/branding/GoLazyFav/site.webmanifest"), "utf8"));
+  assert.match(manifest.description, new RegExp(FEATURED.name));
+  assert.doesNotMatch(manifest.description, /top-rated|Floor is Lava/);
+
+  for (const icon of manifest.icons) {
+    assert.ok(existsSync(inPublic(icon.src)), icon.src);
+  }
+
+  assert.doesNotMatch(readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8"), /browserconfig/);
 });
