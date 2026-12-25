@@ -1,5 +1,5 @@
 import snapshot from "./snapshot.json" with { type: "json" };
-import { GROUPS, OWN_GAMES } from "./data.ts";
+import { GROUPS, OWN_GAMES, type Game } from "./data.ts";
 
 /**
  * Numbers written into the page itself, so it's complete before the live ones arrive and stays complete when they
@@ -29,6 +29,13 @@ export function savedMembers(groupId: string): number | null {
 export const TOTAL_PLAYS = OWN_GAMES.reduce((sum, game) => sum + (savedStat(game.universeId)?.visits ?? 0), 0);
 
 export const TOTAL_MEMBERS = GROUPS.reduce((sum, group) => sum + (savedMembers(group.id) ?? 0), 0);
+
+/** Our own games with the most players at once, best first. */
+export function busiest(count: number): Game[] {
+  const record = (game: Game) => savedStat(game.universeId)?.peakPlaying ?? 0;
+
+  return [...OWN_GAMES].sort((a, b) => record(b) - record(a)).slice(0, count);
+}
 
 /** Pictures are cached for a year, so the address changes with the day they were fetched. */
 export function portrait(of: "people" | "groups", id: string): string {

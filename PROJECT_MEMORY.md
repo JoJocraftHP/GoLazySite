@@ -78,7 +78,9 @@ there. `playerLine()` in `src/lib/format.ts` decides. Unknown numbers are a dash
 ### The hero is the real game art in three layers
 `public/assets/hero/{deep,bait,pupil}.webp` were cut from Deep Fishing's own thumbnail (asset 127124807439186).
 All positions in `globals.css` count in `--u`, one 768th of the art's width, so the scene scales as a whole.
-Moving parts only use `transform`.
+Moving parts only use `transform` and `translate`. From 960 px on the bait sinks while the page scrolls (a scroll
+timeline, so browsers without it simply keep the bait in place). It needs `scroll(root)`: `.hero` clips, and a plain
+`scroll()` would pick that box. On touch screens the eye glances to the side now and then.
 
 ### BeyondActive games
 Floor is Lava, Escape Color Block, Double Jump and Guess the Path belong to the BeyondActive group. They stay on

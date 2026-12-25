@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { FEATURED, GAMES, GROUPS, OWN_GAMES, TEAM } from "../src/lib/data.ts";
 import { formatNumber, likedPercent, playerLine } from "../src/lib/format.ts";
-import { gamePicture, portrait, savedMembers, savedStat, TOTAL_PLAYS } from "../src/lib/numbers.ts";
+import { busiest, gamePicture, portrait, savedMembers, savedStat, TOTAL_PLAYS } from "../src/lib/numbers.ts";
 import { PAGES } from "../src/lib/pages.ts";
 import { readStats, within } from "../src/lib/stats.ts";
 
@@ -82,6 +82,16 @@ test("the home page shows our own games only and counts only those", () => {
   assert.equal(OWN_GAMES.length, 9);
   assert.ok(OWN_GAMES.every((game) => game.studio !== "BeyondActive"));
   assert.ok(TOTAL_PLAYS < GAMES.reduce((sum, game) => sum + savedStat(game.universeId).visits, 0));
+});
+
+test("sponsors see our own games with the highest saved records, best first", () => {
+  const top = busiest(3);
+  const records = top.map((game) => savedStat(game.universeId).peakPlaying);
+
+  assert.equal(top.length, 3);
+  assert.ok(top.every((game) => OWN_GAMES.includes(game)));
+  assert.deepEqual(records, [...records].sort((a, b) => b - a));
+  assert.equal(records[0], Math.max(...OWN_GAMES.map((game) => savedStat(game.universeId).peakPlaying)));
 });
 
 test("search engines find every page and both sitemaps", () => {

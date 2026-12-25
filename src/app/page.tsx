@@ -17,7 +17,7 @@ import {
   X_URL,
 } from "@/lib/data";
 import { formatNumber, likedPercent } from "@/lib/format";
-import { portrait, savedMembers, savedStat, TOTAL_MEMBERS, TOTAL_PLAYS } from "@/lib/numbers";
+import { busiest, gamePicture, portrait, savedMembers, savedStat, TOTAL_MEMBERS, TOTAL_PLAYS } from "@/lib/numbers";
 
 const TOOL_LINKS = [
   { name: "DevEx calculator", path: "devex-calculator" },
@@ -168,35 +168,56 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="section wrap pair contact" aria-label="Contact">
-          <div>
-            <h2>Playing our games?</h2>
-            <p>Updates, giveaways and help are on Discord.</p>
+        <div id="contact">
+          <section className="section wrap sponsor" aria-labelledby="sponsor-title">
+            <div>
+              <h2 id="sponsor-title">Brand or sponsor?</h2>
+              <p className="soft">
+                {BUSINESS_EMAIL
+                  ? "Tell us what you have in mind and which game you mean."
+                  : "Ask for JoJocraftHP on our Discord and say which game you mean."}
+              </p>
+              <div className="contact__links">
+                {BUSINESS_EMAIL ? (
+                  <a href={`mailto:${BUSINESS_EMAIL}`} className="button button--main">
+                    {BUSINESS_EMAIL}
+                  </a>
+                ) : (
+                  <a href={DISCORD_URL} className="button button--main">
+                    Message us on Discord
+                  </a>
+                )}
+              </div>
+            </div>
+            <div>
+              <h3 className="records__title">Most players at once</h3>
+              <ul className="records">
+                {busiest(3).map((game) => (
+                  <li key={game.slug}>
+                    <Image src={gamePicture(game.slug, "384.webp")} alt="" width={384} height={384} loading="lazy" />
+                    <strong>{formatNumber(savedStat(game.universeId)?.peakPlaying)}</strong>
+                    <span>{game.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section className="section wrap players" aria-labelledby="players-title">
+            <div>
+              <h2 id="players-title">Playing our games?</h2>
+              <p className="soft">Updates, giveaways and help are on Discord.</p>
+            </div>
             <div className="contact__links">
-              <a href={DISCORD_URL} className="button button--main">
+              <a href={DISCORD_URL} className="button button--quiet">
                 Join the Discord
               </a>
               <a href={X_URL} className="button button--quiet">
                 Follow on X
               </a>
             </div>
-          </div>
-          <div>
-            <h2>Brand or sponsor?</h2>
-            {BUSINESS_EMAIL ? (
-              <>
-                <p>Tell us what you have in mind and which game you mean.</p>
-                <div className="contact__links">
-                  <a href={`mailto:${BUSINESS_EMAIL}`} className="button button--quiet">
-                    {BUSINESS_EMAIL}
-                  </a>
-                </div>
-              </>
-            ) : (
-              <p>Ask for JoJocraftHP on our Discord and say which game you mean.</p>
-            )}
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
       <SiteFooter />
     </>
