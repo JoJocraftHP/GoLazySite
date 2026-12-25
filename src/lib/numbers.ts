@@ -28,10 +28,13 @@ export function savedMembers(groupId: string): number | null {
 
 export const TOTAL_PLAYS = OWN_GAMES.reduce((sum, game) => sum + (savedStat(game.universeId)?.visits ?? 0), 0);
 
+/** /games also lists games of another group, so the total says what it counts. */
+export const PLAYS_LABEL = `plays in the ${OWN_GAMES.length} games of our own groups`;
+
 export const TOTAL_MEMBERS = GROUPS.reduce((sum, group) => sum + (savedMembers(group.id) ?? 0), 0);
 
 /** Our own games with the most players at once, best first. */
-export function busiest(count: number): Game[] {
+export function busiest(count = OWN_GAMES.length): Game[] {
   const record = (game: Game) => savedStat(game.universeId)?.peakPlaying ?? 0;
 
   return [...OWN_GAMES].sort((a, b) => record(b) - record(a)).slice(0, count);

@@ -1,13 +1,11 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import CopyText from "@/components/CopyText";
 import DeepScene from "@/components/DeepScene";
 import GameTile from "@/components/GameTile";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {
-  BUSINESS_EMAIL,
   DISCORD_URL,
   FEATURED,
   GAMES,
@@ -19,7 +17,7 @@ import {
   X_URL,
 } from "@/lib/data";
 import { formatNumber, likedPercent } from "@/lib/format";
-import { busiest, gamePicture, portrait, savedMembers, savedStat, TOTAL_MEMBERS, TOTAL_PLAYS } from "@/lib/numbers";
+import { busiest, PLAYS_LABEL, portrait, savedMembers, savedStat, TOTAL_MEMBERS, TOTAL_PLAYS } from "@/lib/numbers";
 
 const TOOL_LINKS = [
   { name: "DevEx calculator", path: "devex-calculator" },
@@ -38,17 +36,13 @@ const VALUE_ITEMS = [
   { file: "dragon-skin", width: 128, height: 160 },
 ];
 
-const SPONSOR_MESSAGE = `Hi JoJocraftHP, I'm [name] from [company].
-We'd like to work with you on [game].
-Our idea: [one or two sentences]
-When we'd like to start: [month]`;
-
 export default function Home() {
   const stat = savedStat(FEATURED.universeId);
   const liked = stat ? likedPercent(stat.upVotes, stat.downVotes) : null;
   const more = OWN_GAMES.filter((game) => game !== FEATURED).slice(0, 6);
   const groups = [...GROUPS].sort((a, b) => (savedMembers(b.id) ?? 0) - (savedMembers(a.id) ?? 0));
   const most = savedMembers(groups[0].id) ?? 1;
+  const [top] = busiest(1);
 
   return (
     <>
@@ -136,7 +130,7 @@ export default function Home() {
               </p>
               <dl className="totals">
                 <div>
-                  <dt>plays</dt>
+                  <dt>{PLAYS_LABEL}</dt>
                   <dd>{formatNumber(TOTAL_PLAYS)}</dd>
                 </div>
                 <div>
@@ -182,52 +176,17 @@ export default function Home() {
         </div>
 
         <div id="contact">
-          <section className="section wrap sponsor" aria-labelledby="sponsor-title">
+          <section className="section wrap players" aria-labelledby="sponsor-title">
             <div>
               <h2 id="sponsor-title">Brand or sponsor?</h2>
-              {BUSINESS_EMAIL ? (
-                <>
-                  <p className="soft">Tell us what you have in mind and which game you mean.</p>
-                  <div className="contact__links">
-                    <a href={`mailto:${BUSINESS_EMAIL}`} className="button button--main">
-                      {BUSINESS_EMAIL}
-                    </a>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <p className="soft">Write to JoJocraftHP, our founder. We answer on Discord, so you need a free Discord account.</p>
-                  <ol className="steps">
-                    <li>The button opens an invite to our server, called LazyGames. Accept it.</li>
-                    <li>Search the server for JoJocraftHP and open a direct message.</li>
-                    <li>Say who you are, which game you mean and what you have in mind.</li>
-                  </ol>
-                  <div className="contact__links">
-                    <a href={DISCORD_URL} className="button button--main">
-                      Open our Discord
-                    </a>
-                    <CopyText text={SPONSOR_MESSAGE} label="Copy a message to fill in" />
-                  </div>
-                </>
-              )}
+              <p className="soft">
+                {top.title} alone has had {formatNumber(savedStat(top.universeId)?.peakPlaying)} players at once.
+              </p>
             </div>
-            <div>
-              <h3 className="records__title">Most players at once</h3>
-              <ul className="records">
-                {busiest(3).map((game, index) => (
-                  <li key={game.slug}>
-                    <Image
-                      src={gamePicture(game.slug, index === 0 ? "wide.webp" : "384.webp")}
-                      alt=""
-                      width={index === 0 ? 768 : 384}
-                      height={index === 0 ? 432 : 384}
-                      loading="lazy"
-                    />
-                    <strong>{formatNumber(savedStat(game.universeId)?.peakPlaying)}</strong>
-                    <span>{game.title}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="contact__links">
+              <Link href="/sponsors" className="button button--main">
+                Our numbers and how to reach us
+              </Link>
             </div>
           </section>
 

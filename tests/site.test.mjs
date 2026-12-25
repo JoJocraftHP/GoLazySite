@@ -4,7 +4,7 @@ import test from "node:test";
 import { FEATURED, GAMES, GROUPS, OWN_GAMES, TEAM } from "../src/lib/data.ts";
 import { formatNumber, likedPercent, playerLine } from "../src/lib/format.ts";
 import { GUIDES } from "../src/lib/guides.ts";
-import { busiest, gamePicture, portrait, savedMembers, savedStat, TOTAL_PLAYS } from "../src/lib/numbers.ts";
+import { busiest, gamePicture, portrait, PLAYS_LABEL, savedMembers, savedStat, TOTAL_PLAYS } from "../src/lib/numbers.ts";
 import { PAGES } from "../src/lib/pages.ts";
 import { TRAVEL } from "../src/lib/travel.ts";
 import { readStats, within } from "../src/lib/stats.ts";
@@ -96,10 +96,16 @@ test("sponsors see our own games with the highest saved records, best first", ()
   assert.equal(records[0], Math.max(...OWN_GAMES.map((game) => savedStat(game.universeId).peakPlaying)));
 });
 
+test("the page for sponsors covers every own game, and says which games its total counts", () => {
+  assert.equal(busiest().length, OWN_GAMES.length);
+  assert.deepEqual(busiest().slice(0, 3), busiest(3));
+  assert.equal(PLAYS_LABEL, `plays in the ${OWN_GAMES.length} games of our own groups`);
+});
+
 test("search engines find every page and both sitemaps", () => {
   const paths = PAGES.map((page) => page.path);
 
-  for (const path of ["/", "/games", "/values", "/privacy", ...GAMES.map((game) => `/games/${game.slug}`)]) {
+  for (const path of ["/", "/games", "/sponsors", "/values", "/privacy", ...GAMES.map((game) => `/games/${game.slug}`)]) {
     assert.ok(paths.includes(path), path);
   }
 

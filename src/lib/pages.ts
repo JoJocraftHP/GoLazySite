@@ -8,6 +8,7 @@ export const PAGES: { path: string; changed: string }[] = [
   { path: "/", changed: SNAPSHOT_DAY },
   { path: "/games", changed: SNAPSHOT_DAY },
   ...GAMES.map((game) => ({ path: `/games/${game.slug}`, changed: SNAPSHOT_DAY })),
+  { path: "/sponsors", changed: SNAPSHOT_DAY },
   { path: "/values", changed: SNAPSHOT_DAY },
   { path: "/privacy", changed: "2026-12-25" },
 ];
