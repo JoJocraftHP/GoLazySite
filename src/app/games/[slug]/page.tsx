@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import ForParents from "./ForParents";
 import GameFacts from "./GameFacts";
 import GameTile from "@/components/GameTile";
 import PlayerTag from "@/components/PlayerTag";
@@ -164,6 +165,8 @@ export default async function GamePage({
             </p>
           </section>
         </div>
+
+        <ForParents />
 
         {game === FEATURED && (
           <a href={VALUES_URL} className="strip">

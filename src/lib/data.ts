@@ -211,6 +211,8 @@ export const TEAM: TeamMember[] = [
 export const DISCORD_URL = "https://discord.gg/UnhZDUH93X";
 export const X_URL = "https://x.com/GoLazyStudios";
 export const VALUES_URL = "/values";
+/** Roblox's own page for parents: chat, spending and screen time. */
+export const PARENTS_URL = "https://about.roblox.com/parental-controls";
 export const TOOLS_URL = "https://tools.golazy.net";
 
 /** Shown to brands and sponsors on the home page. While it is empty, the page points them to Discord. */

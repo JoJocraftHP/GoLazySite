@@ -1699,6 +1699,32 @@ p {
   }
 }
 
+.parents {
+  margin-block: 40px;
+}
+
+.parents h2 {
+  font-size: 1.5rem;
+}
+
+.parents ul {
+  display: grid;
+  gap: 8px 48px;
+  margin-top: 12px;
+  color: var(--text-soft);
+}
+
+.parents .more {
+  margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .parents ul {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+}
+
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
