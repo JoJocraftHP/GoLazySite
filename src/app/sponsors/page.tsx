@@ -78,7 +78,7 @@ export default function SponsorsPage() {
             ))}
           </ul>
           <div className="records__foot">
-            <p className="soft">Roblox&apos;s own numbers from {DAY}.</p>
+            <p className="soft">Plays and likes are from Roblox, records are our own count. As of {DAY}.</p>
             <Link href="/games" className="more">
               All our games
             </Link>
