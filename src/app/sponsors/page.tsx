@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CopyText from "@/components/CopyText";
+import Shore from "@/components/Shore";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { BUSINESS_EMAIL, DISCORD_URL, type Game } from "@/lib/data";
@@ -40,20 +41,28 @@ export default function SponsorsPage() {
   return (
     <>
       <SiteHeader />
+      <Shore cast="sponsors" />
       <main id="main" className="page wrap">
-        <h1>For brands and sponsors</h1>
         <div className="sponsor">
-          <dl className="totals totals--page">
-            <div>
-              <dt>{PLAYS_LABEL}</dt>
-              <dd>{formatNumber(TOTAL_PLAYS)}</dd>
-            </div>
-            <div>
-              <dt>members in those groups</dt>
-              <dd>{formatNumber(TOTAL_MEMBERS)}</dd>
-            </div>
-          </dl>
-          <Contact />
+          <div className="sponsor__about">
+            <h1>For brands and sponsors</h1>
+            <dl className="totals totals--page">
+              <div>
+                <dt>{PLAYS_LABEL}</dt>
+                <dd>{formatNumber(TOTAL_PLAYS)}</dd>
+              </div>
+              <div>
+                <dt>members in those groups</dt>
+                <dd>{formatNumber(TOTAL_MEMBERS)}</dd>
+              </div>
+            </dl>
+          </div>
+          <section id="contact" className="sponsor__contact" aria-labelledby="contact-title">
+            <Contact />
+            <a href={DISCORD_URL} className="more sponsor__players">
+              Playing? Get help on Discord
+            </a>
+          </section>
         </div>
 
         <section className="section" aria-labelledby="records-title">
@@ -108,7 +117,7 @@ function Record({ game, wide = false }: { game: Game; wide?: boolean }) {
 function Contact() {
   if (BUSINESS_EMAIL) {
     return (
-      <section aria-labelledby="contact-title">
+      <>
         <h2 id="contact-title">Write to us</h2>
         <p className="soft">Tell us what you have in mind and which game you mean.</p>
         <div className="contact__links">
@@ -117,12 +126,12 @@ function Contact() {
           </a>
           <CopyText text={MESSAGE} label="Copy a message to fill in" />
         </div>
-      </section>
+      </>
     );
   }
 
   return (
-    <section aria-labelledby="contact-title">
+    <>
       <h2 id="contact-title">Write to our founder</h2>
       <ol className="steps">
         <li>Join our Discord server, called LazyGames. An account there is free.</li>
@@ -135,6 +144,6 @@ function Contact() {
         </a>
         <CopyText text={MESSAGE} label="Copy a message to fill in" />
       </div>
-    </section>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import GamesGrid from "./GamesGrid";
+import Shore from "@/components/Shore";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { GAMES } from "@/lib/data";
@@ -83,6 +84,7 @@ export default function GamesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
       />
       <SiteHeader />
+      <Shore cast="games" />
       <main id="main" className="page wrap">
         <h1>All {GAMES.length} games</h1>
         <GamesGrid plays={PLAYS} />

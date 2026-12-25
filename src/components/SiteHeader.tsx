@@ -16,7 +16,7 @@ export default function SiteHeader() {
         <nav className="header__nav" aria-label="Main">
           <Link href="/games">Games</Link>
           <a href={VALUES_URL}>Values</a>
-          <Link href="/#contact">Contact</Link>
+          <Link href="/sponsors#contact">Contact</Link>
         </nav>
       </div>
     </header>

@@ -96,6 +96,11 @@ the bundle runs. To undo it, make `GameTile` a `Link` again and remove the two s
 `.deep` in `globals.css`. The groups hang on lines from 960 px on, and the length of a line follows the group's
 members (`--depth`). Below that they are a list on one line.
 
+### The shore on every other page
+`src/components/Shore.tsx`: night, water and one line from the header's mark to the first card (`cast` picks where it
+ends). It's drawn in CSS and SVG, no files. The hook's depth is computed from `--shore`, `--shallow` and `--title`, so a
+page whose title wraps above its first card needs a free hook instead. "Contact" in the menu leads to `/sponsors#contact`.
+
 ### BeyondActive games
 Floor is Lava, Escape Color Block, Double Jump and Guess the Path belong to the BeyondActive group. They stay on
 `/games`, but not on Home, and the total plays don't count them (`studio` in `data.ts`).

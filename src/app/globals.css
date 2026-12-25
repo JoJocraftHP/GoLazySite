@@ -11,6 +11,7 @@
   --ink: #0b0d1a;
   --sea-top: #0b4a94;
   --sea-mid: #06285c;
+  --title: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
 
   --font-display: var(--fw-fredoka), "Fredoka", sans-serif;
   --font-body: var(--fw-quicksand), "Quicksand", sans-serif;
@@ -22,11 +23,15 @@
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 
   --edge: 16px;
+  --shore: 84px;
+  --shallow: 28px;
 }
 
 @media (min-width: 768px) {
   :root {
     --edge: 32px;
+    --shore: 104px;
+    --shallow: 44px;
   }
 }
 
@@ -403,7 +408,8 @@ p {
   background: linear-gradient(#0b0d1a, #161a3c);
 }
 
-.hero__sky::before {
+.hero__sky::before,
+.shore::after {
   content: "";
   position: absolute;
   inset: 56px 0 0;
@@ -818,6 +824,10 @@ p {
     grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: 32px;
+  }
+
+  .tile--wide .tile__picture {
+    align-self: start;
   }
 
   .tile--wide .tile__name {
@@ -1315,9 +1325,19 @@ p {
   margin-top: 24px;
 }
 
-.totals--page {
-  align-self: start;
-  margin-top: 0;
+.sponsor__about h1 {
+  font-size: var(--title);
+}
+
+.sponsor__contact {
+  scroll-margin-top: calc(var(--shallow) + 24px);
+  padding: 24px 20px 12px;
+  border-radius: 24px;
+  background: var(--night-raised);
+}
+
+.sponsor__players {
+  margin-top: 8px;
 }
 
 .totals--page div {
@@ -1385,9 +1405,32 @@ p {
 
 @media (min-width: 960px) {
   .sponsor {
-    grid-template-columns: 2fr 3fr;
-    align-items: center;
+    grid-template-columns: 1fr 1fr;
     gap: 48px;
+  }
+
+  .sponsor__about {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .sponsor__about h1 {
+    font-size: 4rem;
+  }
+
+  .sponsor__about .totals {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .sponsor__about .totals div {
+    max-width: none;
+  }
+
+  .sponsor__contact {
+    scroll-margin-top: calc(var(--shore) + var(--shallow));
+    padding: 32px 32px 16px;
   }
 }
 
@@ -1422,15 +1465,119 @@ p {
   justify-content: center;
 }
 
-/* Inner pages */
+/* Inner pages: the same night and water at the top, and one line from the mark in the header down to the first card. */
+
+.shore {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7C30 -1 60 -1 120 7S210 15 240 7V14H0Z' fill='%230b3f80'/%3E%3C/svg%3E");
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 620px;
+  overflow: hidden;
+  background:
+    linear-gradient(#0b3f80, var(--sea-mid) 34%, #071434 68%, var(--night)) 0 var(--shore) / 100% calc(100% - var(--shore)) no-repeat,
+    linear-gradient(#0b0d1a, #161a3c) 0 0 / 100% var(--shore) no-repeat;
+}
+
+.shore::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--shore) - 11px) -240px auto 0;
+  height: 12px;
+  background: var(--wave) 0 0 / 240px 12px repeat-x;
+  animation: drift 16s linear infinite;
+}
+
+.shore::after {
+  bottom: auto;
+  height: calc(var(--shore) - 68px);
+}
+
+.cast {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  max-width: 1120px;
+  margin-inline: max(var(--edge), 50% - 560px);
+  color: #d5dbee;
+  pointer-events: none;
+}
+
+.cast__line {
+  --at: 88%;
+  --depth: 60px;
+  position: absolute;
+  inset: 0 calc(100% - var(--at)) auto 0;
+}
+
+.cast__line--games {
+  --at: 86%;
+  --depth: calc(var(--shallow) + 1.12 * var(--title) + 24px);
+}
+
+.cast__line--game {
+  --at: 50%;
+  --depth: var(--shallow);
+}
+
+.cast__line::before {
+  content: "";
+  position: absolute;
+  top: var(--shore);
+  right: -1px;
+  width: 2px;
+  height: calc(var(--depth) - 14px);
+  background: currentColor;
+}
+
+.cast__throw {
+  position: absolute;
+  top: 50px;
+  left: 14px;
+  width: calc(100% - 14px);
+  height: calc(var(--shore) - 54px);
+  overflow: visible;
+}
+
+.cast__hook {
+  position: absolute;
+  top: calc(var(--shore) + var(--depth) - 14px);
+  right: -4px;
+  width: 16px;
+}
+
+.cast__float {
+  position: absolute;
+  top: calc(var(--shore) - 17px);
+  right: -12px;
+  width: 24px;
+  animation: bob 7s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .cast__line--games {
+    --at: 40%;
+  }
+}
+
+@media (min-width: 960px) {
+  .cast__line--game {
+    --at: calc(0.3 * (100% - 48px));
+  }
+
+  .cast__line--sponsors {
+    --at: 92%;
+    --depth: var(--shallow);
+  }
+}
 
 .page {
-  padding-block: 88px 24px;
+  padding-block: calc(var(--shore) + var(--shallow)) 24px;
 }
 
 .page > h1 {
   margin-bottom: 24px;
-  font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+  font-size: var(--title);
 }
 
 .game {

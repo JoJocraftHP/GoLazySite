@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Shore from "@/components/Shore";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { DISCORD_URL } from "@/lib/data";
@@ -19,6 +20,7 @@ export default function PrivacyPage() {
   return (
     <>
       <SiteHeader />
+      <Shore cast="free" />
       <main id="main" className="page wrap prose">
         <h1>Privacy</h1>
         <p>

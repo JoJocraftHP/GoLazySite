@@ -6,6 +6,7 @@ import GameFacts from "./GameFacts";
 import GameTile from "@/components/GameTile";
 import PlayerTag from "@/components/PlayerTag";
 import ShareButton from "@/components/ShareButton";
+import Shore from "@/components/Shore";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { FEATURED, GAMES, OWN_GAMES, VALUES_URL } from "@/lib/data";
@@ -118,6 +119,7 @@ export default async function GamePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <SiteHeader />
+      <Shore cast="game" />
       <main id="main" className="page wrap">
         <article className="game">
           <div className="game__picture" data-game-picture="">
